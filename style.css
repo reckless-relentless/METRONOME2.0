@@ -1,0 +1,134 @@
+body{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(90deg, #090909, #240046, #7B2CBF);
+    font-family: Arial, Helvetica, sans-serif;
+    color: #F2F0F5;
+    text-align: center;
+    background-size: 200% 200%;
+    animation: gradientShift 10s ease-in infinite;
+}
+@keyframes gradientShift{
+    0%{
+        background-position: 0% 50%;
+    }
+    50%{
+        background-position: 100% 50%;
+    }
+    100%{
+        background-position: 0% 50%;
+    }
+}
+#metronome-bod{
+    background-color: #17121D;
+    padding: 40px;
+    border-radius: 20px;
+    width: 350px;
+    border: 1px solid #302438;
+    box-shadow: 0 0 25px rgba(123, 44, 191, 0.2);
+}
+#bpm{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+#tempo{
+    font-size: 60px;
+    font-weight: bold;
+    color: #F2F0F5;
+    margin: 10px;
+    text-shadow: 0 0 15px rgba(199, 125, 255, 0.4);
+}
+#minus, #plus{
+    background-color: #7B2CBF;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    width: 45px;
+    height: 45px;
+    font-size: 22px;
+    cursor:pointer;
+}
+#minus:hover, #plus:hover{
+    background-color: #C77DFF;
+}
+#slider{
+    width: 60%;
+    accent-color: #7B2CBF;
+    cursor: grab;
+    margin-top:5px;
+    margin-bottom: 10px;
+}
+#start, #stop, #reset{
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 12px rgba(123, 44, 191, 0.35);
+}
+#start{
+    background-color: #7B2CBF;
+    color: white;
+    border: 1px solid #7B2CBF;
+}
+#stop{
+    background-color: #17121D;
+    color: #C77DFF;
+    border: 1px solid #7B2CBF;
+}
+#reset{
+    background-color: #17121D;
+    color: #C77DFF;
+    border: 1px solid #7B2CBF;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+#start:hover{
+    background-color: #C77DFF;
+    border-color: #C77DFF;
+    color: #090909;
+}
+
+#stop:hover{
+    background-color: #7B2CBF;
+    color: white;
+}
+#reset:hover{
+    background-color: #7B2CBF;
+    color: white;
+}
+h1{
+    color: #F2F0F5;
+    font-size: 32px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h3{
+    color: #C77DFF;
+    font-size: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+body p:last-of-type{
+    color: #A1A1AA;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 25px;
+}
+
+@media(max-width:600px){
+    #bpm{
+        gap: 10px;
+    }
+}

@@ -1,0 +1,86 @@
+<html>
+    <head>
+        <title>Metronome</title>
+        <link rel="stylesheet" href="style.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div id="metronome-bod">
+        <h1>Metronome</h1>
+        <div id="bpm">
+         <button id="minus">-</button>
+         <p id="tempo">100</p>
+         <button id="plus">+</button>
+        </div>
+        <h3>BPM</h3>
+        <input id="slider" type="range" min="40" max="300" value="100"><br>
+        <div id="buttons">
+         <button id="reset">Reset</button><br><br>
+         <button id="start">Start</button>
+         <button id="stop">Stop</button>
+        </div>
+        <p>
+            This Metronome is still a work in progress so there are some few corners which needs to be polished so you might face some irregularities
+         </p>
+        </div>
+    <script>
+        const slider=document.getElementById("slider");
+        const tempo=document.getElementById("tempo");
+        const start=document.getElementById("start");
+        const stop=document.getElementById("stop");
+        const reset=document.getElementById("reset");
+        const minus=document.getElementById("minus");
+        const plus=document.getElementById("plus");
+        const clickSound = new Audio("click.mp3");
+        let timer;
+        function playClick()
+        {
+            clickSound.currentTime=0;
+            clickSound.play();
+        }
+        start.addEventListener("click", function() //loop starter
+    {
+        if(timer)
+         return;
+       playClick();
+       timer=setInterval(playClick, 60000 / Number(slider.value));
+    });
+    function updateLoop() //to change bpm mid loop
+    {
+        if(timer)
+    {
+        clearInterval(timer);
+        timer=setInterval(playClick, 60000 / Number(slider.value));
+    }
+    }
+        slider.addEventListener("input", function()//slider value
+        {
+            tempo.textContent = slider.value;
+            updateLoop();
+        });
+    minus.addEventListener("click",function() //value decrease
+{
+    slider.value=Number(slider.value)-1;
+    tempo.textContent=slider.value;
+    updateLoop();
+});
+    plus.addEventListener("click",function() //value increase
+{
+    slider.value=Number(slider.value)+1;
+    tempo.textContent=slider.value;
+    updateLoop();
+})
+stop.addEventListener("click",function() //loop stopper
+{
+    clearInterval(timer);
+    timer=null;
+})
+reset.addEventListener("click", function(){
+    slider.value=100;
+    tempo.textContent=slider.value;
+    updateLoop();
+})
+    </script>
+    </body>
+
+</html>
